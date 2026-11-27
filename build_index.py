@@ -3,6 +3,8 @@
 Each model's matching words, pose and credit live in ENTRIES below; size and SHA-256 are measured here,
 so the app can refuse a file that changed or broke on the way. Run after adding or replacing a model:
     python library/build_index.py
+Published at github.com/MazenMedhat-19/nocturne-models (a separate repo, cloned next to this project as
+../nocturne-models): copy the .glb files, models.json and this script there, commit and push.
 """
 import hashlib
 import json
@@ -70,7 +72,15 @@ LOOKS = {
 # size in the frame (1 = fill it like the XM6); compact shapes such as a closed case look too big at 1
 SCALE = {"galaxy-buds": 0.62, "airpods-pro": 0.8}
 # materials to leave out (the JBL's cable and plug) and the soft white finish for plain white models
-HIDE = {"jbl-t450": ["Rubber_black", "Jack"]}
+# (a material's name, or a part's name in the file: "Button.001_0")
+HIDE = {"jbl-t450": ["Rubber_black", "Jack", "Button.001_0"], "galaxy-buds": ["Logo"]}
+
+# brand logos are left out of the app (the CC BY licence covers the modeller's work, not the trademark):
+# STRIP drops the surface maps a logo is drawn into; PATCH paints over one inside a texture (0–1 coords)
+STRIP = {"jbl-t450": ["Plastic_black_with_decals.001"]}
+_px = lambda x, y, w, h: [round(x / 1024, 4), round(y / 1024, 4), round(w / 1024, 4), round(h / 1024, 4)]
+PATCH = {"sony-xm4": [{"material": "baked", "color": "#e2e2e2",
+                       "rects": [_px(296, 943, 14, 41), _px(726, 943, 14, 41)]}]}  # "SONY" on both sliders
 FINISH = {"sony-xm4": "soft-white", "airpods-pro": "soft-white", "airpods-max": "space-gray"}
 
 models = []
@@ -83,10 +93,13 @@ for mid, (match, pose, (title, url, author, author_url)) in ENTRIES.items():
     models.append({"id": mid, "match": match + FAMILY.get(mid, []), **({"looks": LOOKS[mid]} if mid in LOOKS else {}), "file": f.name, "bytes": len(data),
                    "sha256": hashlib.sha256(data).hexdigest(), "pose": pose, "scale": SCALE.get(mid, 1),
                    **({"hide": HIDE[mid]} if mid in HIDE else {}), **({"finish": FINISH[mid]} if mid in FINISH else {}),
+                   **({"strip": STRIP[mid]} if mid in STRIP else {}), **({"patch": PATCH[mid]} if mid in PATCH else {}),
                    "credit": {"title": title, "url": url, "author": author, "authorUrl": author_url,
                               "license": CC_BY[0], "licenseUrl": CC_BY[1],
                               # CC BY asks that changes be indicated
                               "changes": ", ".join(x for x in ("recoloured" if mid in FINISH else "",
-                                                               "cable hidden" if mid in HIDE else "") if x)}})
+                                                               "cable hidden" if "Jack" in HIDE.get(mid, []) else "",
+                                                               "logo removed" if mid in STRIP or mid in PATCH
+                                                               or "Logo" in HIDE.get(mid, []) else "") if x)}})
 (HERE / "models.json").write_text(json.dumps({"version": 1, "models": models}, indent=2) + "\n", encoding="utf-8")
 print("models.json:", ", ".join(m["id"] for m in models))

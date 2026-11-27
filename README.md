@@ -12,7 +12,8 @@ To add a model: put the `.glb` here, add it to `ENTRIES` in `build_index.py`, ru
 ## Credits
 
 Every model is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by its author.
-The app recolours some of them or hides parts at display time; the files here are unchanged.
+The app recolours some of them, hides parts (a cable) and leaves out brand logos at display time;
+the files here are unchanged.
 
 | File | Model | Author |
 |---|---|---|

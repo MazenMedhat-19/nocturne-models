@@ -168,6 +168,26 @@
       ],
       "scale": 1,
       "finish": "soft-white",
+      "patch": [
+        {
+          "material": "baked",
+          "color": "#e2e2e2",
+          "rects": [
+            [
+              0.2891,
+              0.9209,
+              0.0137,
+              0.04
+            ],
+            [
+              0.709,
+              0.9209,
+              0.0137,
+              0.04
+            ]
+          ]
+        }
+      ],
       "credit": {
         "title": "SONY headphone WH-1000XM4",
         "url": "https://sketchfab.com/3d-models/sony-headphone-wh-1000xm4-f90f76c75d8143eb97eb49844050aa26",
@@ -175,7 +195,7 @@
         "authorUrl": "https://sketchfab.com/chizuk0",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "changes": "recoloured"
+        "changes": "recoloured, logo removed"
       }
     },
     {
@@ -276,6 +296,9 @@
         0
       ],
       "scale": 0.62,
+      "hide": [
+        "Logo"
+      ],
       "credit": {
         "title": "Samsung Galaxy Buds Live",
         "url": "https://sketchfab.com/3d-models/samsung-galaxy-buds-live-7e4a0f2202144b91b4c47ffbfdf94584",
@@ -283,7 +306,7 @@
         "authorUrl": "https://sketchfab.com/DatSketch",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "changes": ""
+        "changes": "logo removed"
       }
     },
     {
@@ -353,7 +376,11 @@
       "scale": 1,
       "hide": [
         "Rubber_black",
-        "Jack"
+        "Jack",
+        "Button.001_0"
+      ],
+      "strip": [
+        "Plastic_black_with_decals.001"
       ],
       "credit": {
         "title": "JBL T450",
@@ -362,7 +389,7 @@
         "authorUrl": "https://sketchfab.com/Oleksii.Rozumnyi",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "changes": "cable hidden"
+        "changes": "cable hidden, logo removed"
       }
     }
   ]
